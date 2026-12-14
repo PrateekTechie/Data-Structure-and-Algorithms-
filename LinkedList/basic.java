@@ -1,4 +1,4 @@
-import java.util.*;
+    import java.util.*;
 
 public class basic {
     public static class node {
@@ -52,6 +52,19 @@ public class basic {
 
     }
 }
+public static boolean iscycle() {
+    node slow  = head;
+    node fast = head;
+    while(fast != null && fast.next != null) {
+        slow = slow.next; //+!
+        fast = fast.next.next; //+2
+        if(slow == fast) {
+            return true;
+        }
+
+    }
+    return false;
+}
 
 public void addmiddle(int data, int index) {
     if (index == 0) {
@@ -78,4 +91,10 @@ public static void main(String args[]) {
     ll.addlast(4);
     ll.addmiddle(5, 2);
     ll.print();
+    head = new node(1);
+    head.next = new node(2);
+    head.next.next = new node(3);
+    head.next.next.next = head;
+    System.out.println(iscycle());
 }
+
